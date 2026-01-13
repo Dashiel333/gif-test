@@ -1,21 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Gif } from "../types";
 
 interface ModalProps {
-  gif: Gif;
+  gif: Gif | null;
   onClose: () => void;
 }
 
 export default function Modal({ gif, onClose }: ModalProps) {
-  console.log("MODAL RENDER", gif);
+  const [imgLoading, setImgLoading] = useState(true);
+  const [imgError, setImgError] = useState(false);
+
+  // Логируем открытие модала один раз
+  useEffect(() => {
+    if (gif) {
+      console.log("MODAL RENDER", gif);
+      setImgLoading(true);
+      setImgError(false);
+    }
+  }, [gif]);
+
   if (!gif) return null;
 
   const originalUrl = gif.images.original.url;
   const username = gif.username || "Unknown";
   const date = gif.import_datetime || "Unknown";
-
-  const [imgLoading, setImgLoading] = useState(true);
-  const [imgError, setImgError] = useState(false);
 
   const copyLink = () => {
     if (!originalUrl) return;
